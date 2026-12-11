@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahasa Inggris Wajib - Digital Study Guide (Units 5–7)</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            color: white;
+            padding: 2rem 1rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.4rem;
+        }
+
+        header p {
+            color: #dbeafe;
+            font-size: 0.95rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            background: #172554;
+            padding: 0.75rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: #cbd5e1;
+            border: 1px solid transparent;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn.active {
+            background: var(--accent);
+            color: #0f172a;
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards & Typography */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #0f172a;
+            font-size: 1.2rem;
+            margin: 1.2rem 0 0.6rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: var(--primary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Hero Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+
+        .info-box {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-light);
+        }
+
+        .info-box strong {
+            display: block;
+            color: var(--muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .info-box span {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* Grammar & Summary Boxes */
+        .formula-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.8rem 0;
+        }
+
+        .formula-box p {
+            margin: 0.3rem 0;
+            font-family: 'Consolas', monospace;
+            font-size: 0.92rem;
+        }
+
+        .summary-highlight {
+            background: #fefce8;
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 0.8rem 0;
+        }
+
+        .examples-list {
+            margin-left: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .examples-list li {
+            margin-bottom: 0.45rem;
+        }
+
+        /* Vocabulary Table */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Quiz Styling */
+        .quiz-item {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-item p.question {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .options label {
+            display: block;
+            padding: 0.5rem 0.75rem;
+            margin-bottom: 0.4rem;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .options label:hover {
+            background: #eff6ff;
+        }
+
+        .options input {
+            margin-right: 0.6rem;
+        }
+
+        .feedback {
+            margin-top: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.85rem 1.8rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-reset {
+            background: #64748b;
+            color: white;
+            border: none;
+            padding: 0.85rem 1.4rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 1rem;
+            margin-left: 0.5rem;
+        }
+
+        #score-banner {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            border-radius: 8px;
+            background: #dbeafe;
+            border: 2px solid var(--primary-light);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>English Wajib Digital Study Guide</h1>
+    <p>Comprehensive Summary & Interactive Practice for Unit 5, Unit 6, and Unit 7</p>
+</header>
+
+<nav>
+    <button class="nav-btn active" onclick="showSection('home', this)">Home</button>
+    <button class="nav-btn" onclick="showSection('unit5', this)">Unit 5: Fairness</button>
+    <button class="nav-btn" onclick="showSection('unit6', this)">Unit 6: Perspectives</button>
+    <button class="nav-btn" onclick="showSection('unit7', this)">Unit 7: Connections</button>
+    <button class="nav-btn" onclick="showSection('summary', this)">Rangkuman & Contoh</button>
+    <button class="nav-btn" onclick="showSection('quiz', this)">Practice Quiz (15 Qs)</button>
+</nav>
+
+<main>
+    <!-- HOME SECTION -->
+    <section id="home" class="section active">
+        <div class="card">
+            <span class="badge">Project Overview</span>
+            <h2>Welcome to My Digital Study Guide</h2>
+            <p>This interactive web resource summarizes the core grammar rules, essential vocabulary, sentence examples, and communicative themes from <strong>Unit 5 (Fairness)</strong>, <strong>Unit 6 (Perspectives)</strong>, and <strong>Unit 7 (Connections)</strong>. Use the navigation bar above to study each unit, review the quick summary & example list, and test your understanding with the interactive quiz.</p>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <strong>Student Name</strong>
+                    <span>Erland Aryasatya Rachman Harahap</span>
+                </div>
+                <div class="info-box">
+                    <strong>Class</strong>
+                    <span>XII 1 Putra</span>
+                </div>
+                <div class="info-box">
+                    <strong>Subject</strong>
+                    <span>Bahasa Inggris Wajib</span>
+                </div>
+                <div class="info-box">
+                    <strong>Submission Date</strong>
+                    <span>December 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Course Contents Overview</h3>
+            <ul class="examples-list">
+                <li><strong>Unit 5 – Fairness:</strong> Defining and non-defining relative clauses, expressing obligation, necessity, and permission, plus crime, justice, and employment vocabulary.</li>
+                <li><strong>Unit 6 – Perspectives:</strong> Choosing between simple and continuous verb forms, using participle clauses in storytelling, and describing images and emotions.</li>
+                <li><strong>Unit 7 – Connections:</strong> Making logical deductions and speculations, emphasizing ideas with cleft sentences, and using compound adjectives and social relationship nouns.</li>
+                <li><strong>Rangkuman & Daftar Contoh:</strong> Quick-reference cheat sheet of grammar formulas and real-world example sentences across all three units.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- UNIT 5 SECTION -->
+    <section id="unit5" class="section">
+        <div class="card">
+            <span class="badge">Unit 5</span>
+            <h2>Fairness: Crime, Justice & Employment</h2>
+            <p><strong>Theme & Communicative Focus:</strong> Unit 5 explores themes of law, justice, prison rehabilitation, job requirements, and fair pay. Students learn how to define crimes and punishments, speculate on legal scenarios, negotiate salaries, and write structured opinion essays using linking words for addition and reinforcement.</p>
+
+            <h3>1. Grammar Focus A: Relative Clauses</h3>
+            <p><strong>Usage Rules:</strong> <em>Defining relative clauses</em> give essential information to identify a noun (no commas). <em>Non-defining relative clauses</em> add extra, non-essential information (separated by commas; never use <em>that</em>).</p>
+            <div class="formula-box">
+                <p><strong>(+) Affirmative:</strong> Main Clause + Relative Pronoun (who/which/that/whose/where) + Verb/Clause</p>
+                <p><strong>(-) Negative:</strong> Main Clause + Relative Pronoun + Auxiliary + not + Main Verb</p>
+                <p><strong>(?) Interrogative:</strong> Auxiliary/Wh-word + Subject + Main Verb + Relative Clause?</p>
+                <p><strong>Key Markers:</strong> <em>who</em> (people), <em>which</em> (things/clauses), <em>that</em> (defining only), <em>whose</em> (possession), <em>where</em> (places).</p>
+            </div>
+            <ul class="examples-list">
+                <li><strong>(+)</strong> The prison <em>where inmates can grow their own vegetables</em> focuses on rehabilitation rather than punishment.</li>
+                <li><strong>(-)</strong> The witness, <em>who did not see the suspect's face clearly</em>, refused to testify in court.</li>
+                <li><strong>(?)</strong> Have you met the HR manager <em>whose decision determines our starting salary</em>?</li>
+            </ul>
+
+            <h3>2. Grammar Focus B: Obligation, Necessity & Permission</h3>
+            <p><strong>Usage Rules:</strong> Used to express workplace rules, legal duties, lack of necessity, and permission in the present or past.</p>
+            <div class="formula-box">
+                <p><strong>(+) Affirmative:</strong> Subject + must / have to / need to / be allowed to + Base Verb</p>
+                <p><strong>(-) Negative:</strong> Subject + mustn't (prohibition) / don't have to (no necessity) / aren't allowed to + Base Verb</p>
+                <p><strong>(?) Interrogative:</strong> Do/Does/Did + Subject + have to / need to + Base Verb? | Must + Subject + Base Verb?</p>
+                <p><strong>Time Markers:</strong> Present (<em>must, have to, can</em>) vs. Past (<em>had to, needed to, was/were allowed to</em>).</p>
+            </div>
+            <ul class="examples-list">
+                <li><strong>(+)</strong> All applicants <em>must submit</em> a criminal record check before signing the contract.</li>
+                <li><strong>(-)</strong> Employees <em>don't have to work</em> overtime on weekends unless there is an urgent deadline.</li>
+                <li><strong>(?)</strong> <em>Were you allowed to negotiate</em> your hourly wage during the final interview?</li>
+            </ul>
+
+            <h3>3. Key Vocabulary (Crime, Justice & Employment)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Word / Phrase</th>
+                            <th>Meaning</th>
+                            <th>Context Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>1. Verdict</strong></td><td>A decision made by a jury or judge in court</td><td>The jury reached a unanimous <em>verdict</em> of not guilty.</td></tr>
+                        <tr><td><strong>2. Bribery</strong></td><td>Offering money or gifts to influence someone illegally</td><td>The official was arrested on charges of <em>bribery</em> and corruption.</td></tr>
+                        <tr><td><strong>3. Witness</strong></td><td>Someone who sees an event or crime happen</td><td>An eyewitness gave a detailed description of the getaway car.</td></tr>
+                        <tr><td><strong>4. Sentence</strong></td><td>The punishment assigned to a defendant found guilty</td><td>He received a five-year prison <em>sentence</em> for fraud.</td></tr>
+                        <tr><td><strong>5. Rehabilitation</strong></td><td>Helping someone return to a normal life after prison</td><td>Modern prisons prioritize education and <em>rehabilitation</em>.</td></tr>
+                        <tr><td><strong>6. Suspect</strong></td><td>A person believed to have committed a crime</td><td>Police questioned the main <em>suspect</em> for over six hours.</td></tr>
+                        <tr><td><strong>7. Redundancy</strong></td><td>Losing a job because the employer no longer needs the role</td><td>The company offered generous <em>redundancy</em> packages during downsizing.</td></tr>
+                        <tr><td><strong>8. Minimum wage</strong></td><td>The lowest legal hourly pay an employer can offer</td><td>Workers campaigned for an increase in the national <em>minimum wage</em>.</td></tr>
+                        <tr><td><strong>9. Perk</strong></td><td>An extra benefit given to an employee besides salary</td><td>Free health insurance and a company car are great job <em>perks</em>.</td></tr>
+                        <tr><td><strong>10. Resign</strong></td><td>To voluntarily leave a job or position</td><td>She decided to <em>resign</em> after finding a fairer workplace.</td></tr>
+                        <tr><td><strong>11. Overtime</strong></td><td>Time worked in addition to normal working hours</td><td>Staff get paid double when they work <em>overtime</em> on holidays.</td></tr>
+                        <tr><td><strong>12. Get away with</strong></td><td>To escape blame or punishment for doing something wrong</td><td>He thought he could <em>get away with</em> cheating on the report.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- UNIT 6 SECTION -->
+    <section id="unit6" class="section">
+        <div class="card">
+            <span class="badge">Unit 6</span>
+            <h2>Perspectives: Visual Arts, Stories & Emotions</h2>
+            <p><strong>Theme & Communicative Focus:</strong> Unit 6 focuses on how we view the world through photography, street art, personal anecdotes, and first impressions. Students learn to describe visual images vividly, narrate dramatic events, organize presentations, and write engaging short stories and application emails.</p>
+
+            <h3>1. Grammar Focus A: Simple and Continuous Verbs</h3>
+            <p><strong>Usage Rules:</strong> <em>Simple forms</em> describe completed actions, permanent states, and habits. <em>Continuous forms</em> describe actions in progress, temporary situations, and background events. (State verbs like <em>believe, own, seem</em> rarely take continuous forms).</p>
+            <div class="formula-box">
+                <p><strong>(+) Affirmative:</strong> Subject + V1/V2 (Simple) | Subject + be (am/is/are/was/were) + V-ing (Continuous)</p>
+                <p><strong>(-) Negative:</strong> Subject + do/does/did + not + V1 | Subject + be + not + V-ing</p>
+                <p><strong>(?) Interrogative:</strong> Do/Does/Did + Subject + V1? | Be + Subject + V-ing?</p>
+                <p><strong>Time Markers:</strong> Simple (<em>always, usually, yesterday, in 2020</em>) | Continuous (<em>right now, at that moment, while, constantly</em>).</p>
+            </div>
+            <ul class="examples-list">
+                <li><strong>(+)</strong> The street artist <em>was painting</em> a massive 3D mural while tourists <em>watched</em> in amazement.</li>
+                <li><strong>(-)</strong> Most passersby <em>did not realize</em> that the hole in the pavement was actually a chalk drawing.</li>
+                <li><strong>(?)</strong> <em>Have you been taking</em> street photography classes since you bought your new camera?</li>
+            </ul>
+
+            <h3>2. Grammar Focus B: Participle Clauses</h3>
+            <p><strong>Usage Rules:</strong> Participle clauses shorten sentences and make narratives more dynamic. Use the <em>present participle (-ing)</em> for active actions happening at the same time or as a result, and the <em>past participle (-ed/V3)</em> for passive meanings.</p>
+            <div class="formula-box">
+                <p><strong>(+) Active Form:</strong> V-ing + Object/Adverbial, + Main Clause (Subject + Verb)</p>
+                <p><strong>(+) Passive Form:</strong> Past Participle (V3) + Prepositional Phrase, + Main Clause</p>
+                <p><strong>(-) Negative Form:</strong> Not + V-ing / V3 + Phrase, + Main Clause</p>
+                <p><strong>(?) Interrogative Form:</strong> V-ing + Phrase, + Auxiliary + Subject + Main Verb?</p>
+            </div>
+            <ul class="examples-list">
+                <li><strong>(+)</strong> <em>Walking down the quiet alley</em>, I suddenly noticed a suspicious figure near the gallery.</li>
+                <li><strong>(-)</strong> <em>Not knowing what to say</em>, she simply smiled and handed over her portfolio.</li>
+                <li><strong>(?)</strong> <em>Inspired by Elliott Erwitt's photos</em>, did you decide to shoot your project in black and white?</li>
+            </ul>
+
+            <h3>3. Key Vocabulary (Images, Emotions & Feelings)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Word / Phrase</th>
+                            <th>Meaning</th>
+                            <th>Context Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>1. Gritty</strong></td><td>Showing the harsh, realistic, unglamorous side of life</td><td>The documentary offers a <em>gritty</em> portrait of urban street life.</td></tr>
+                        <tr><td><strong>2. Iconic</strong></td><td>Widely recognized and well-established as a symbol</td><td>That black-and-white photograph became an <em>iconic</em> image of the era.</td></tr>
+                        <tr><td><strong>3. Evocative</strong></td><td>Bringing strong images, memories, or feelings to mind</td><td>Her painting of the rainy harbor is deeply <em>evocative</em>.</td></tr>
+                        <tr><td><strong>4. Cluttered</strong></td><td>Crowded with too many objects in a messy way</td><td>The background of the photo was too <em>cluttered</em> to see the subject.</td></tr>
+                        <tr><td><strong>5. Bleak</strong></td><td>Cold, empty, and lacking warmth or hope</td><td>The winter landscape looked <em>bleak</em> under the gray sky.</td></tr>
+                        <tr><td><strong>6. Apprehensive</strong></td><td>Anxious or fearful that something bad might happen</td><td>He felt <em>apprehensive</em> before giving his first big presentation.</td></tr>
+                        <tr><td><strong>7. Overwhelmed</strong></td><td>Feeling completely overcome by strong emotion or stress</td><td>She was <em>overwhelmed</em> with gratitude when she won the award.</td></tr>
+                        <tr><td><strong>8. Disillusioned</strong></td><td>Disappointed after discovering something is not as good as believed</td><td>Many fans felt <em>disillusioned</em> by the sequel's weak storyline.</td></tr>
+                        <tr><td><strong>9. Devastated</strong></td><td>Extremely shocked and upset</td><td>The artist was <em>devastated</em> when the storm ruined his outdoor mural.</td></tr>
+                        <tr><td><strong>10. Euphoric</strong></td><td>Intensely happy and excited</td><td>The crowd became <em>euphoric</em> as the final curtain fell.</td></tr>
+                        <tr><td><strong>11. Petulant</strong></td><td>Childishly sulky or bad-tempered</td><td>His <em>petulant</em> reaction to constructive criticism surprised everyone.</td></tr>
+                        <tr><td><strong>12. Over the moon</strong></td><td>Idiom: Extremely pleased and happy</td><td>She was <em>over the moon</em> when her volunteer application was accepted.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- UNIT 7 SECTION -->
+    <section id="unit7" class="section">
+        <div class="card">
+            <span class="badge">Unit 7</span>
+            <h2>Connections: Technology, Society & Relationships</h2>
+            <p><strong>Theme & Communicative Focus:</strong> Unit 7 examines human augmentation, modern inventions, online communication, and interpersonal relationships. Students learn to speculate about future technologies, emphasize key points in debates, apologize tactfully, and write formal proposals.</p>
+
+            <h3>1. Grammar Focus A: Speculation and Deduction</h3>
+            <p><strong>Usage Rules:</strong> Modal verbs show how certain we are about a present or past situation: <em>must</em> (99% sure it's true), <em>might/may/could</em> (possible), and <em>can't/couldn't</em> (99% sure it's impossible).</p>
+            <div class="formula-box">
+                <p><strong>(+) Present Deduction:</strong> Subject + must / might / may / could + Base Verb</p>
+                <p><strong>(+) Past Deduction:</strong> Subject + must / might / could + have + Past Participle (V3)</p>
+                <p><strong>(-) Negative Deduction:</strong> Subject + can't / couldn't / might not + Base Verb (or have + V3)</p>
+                <p><strong>(?) Interrogative:</strong> Could / Might + Subject + Base Verb (or have + V3)?</p>
+            </div>
+            <ul class="examples-list">
+                <li><strong>(+)</strong> Wearable brain implants <em>could revolutionize</em> how students learn foreign languages in the future.</li>
+                <li><strong>(-)</strong> He <em>can't have read</em> my message yet because his phone has been switched off all morning.</li>
+                <li><strong>(?)</strong> <em>Could social media algorithms be causing</em> higher levels of loneliness among teenagers?</li>
+            </ul>
+
+            <h3>2. Grammar Focus B: Cleft Sentences</h3>
+            <p><strong>Usage Rules:</strong> Cleft sentences split a single clause into two parts to put strong emphasis on a specific person, thing, reason, or action.</p>
+            <div class="formula-box">
+                <p><strong>(+) It-Cleft:</strong> It + is/was + Emphasized Element + that/who + Rest of Clause</p>
+                <p><strong>(+) What-Cleft:</strong> What + Subject + Verb + is/was + Emphasized Element</p>
+                <p><strong>(-) Negative Cleft:</strong> It + isn't/wasn't + Emphasized Element + that/who + Rest of Clause</p>
+                <p><strong>(?) Interrogative Cleft:</strong> Is/Was + it + Emphasized Element + that/who + Rest of Clause?</p>
+            </div>
+            <ul class="examples-list">
+                <li><strong>(+)</strong> <em>What worries researchers most is</em> how quickly people trust unverified information online.</li>
+                <li><strong>(-)</strong> <em>It wasn't the cost that stopped</em> us from buying the device, but the privacy concerns.</li>
+                <li><strong>(?)</strong> <em>Was it Tim Berners-Lee who invented</em> the World Wide Web in 1989?</li>
+            </ul>
+
+            <h3>3. Key Vocabulary (Compound Adjectives & Social Nouns)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Word / Phrase</th>
+                            <th>Meaning</th>
+                            <th>Context Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>1. Groundbreaking</strong></td><td>Innovative and pioneering; introducing new ideas</td><td>The lab developed a <em>groundbreaking</em> bionic arm for amputees.</td></tr>
+                        <tr><td><strong>2. Lifelike</strong></td><td>Looking very real or alive</td><td>Modern humanoid robots have remarkably <em>lifelike</em> facial expressions.</td></tr>
+                        <tr><td><strong>3. Mind-boggling</strong></td><td>Overwhelmingly huge, complex, or hard to imagine</td><td>The amount of data processed every second is <em>mind-boggling</em>.</td></tr>
+                        <tr><td><strong>4. Foolproof</strong></td><td>Incapable of going wrong or being misused</td><td>No cybersecurity system is completely <em>foolproof</em> against hackers.</td></tr>
+                        <tr><td><strong>5. Far-fetched</strong></td><td>Unlikely and unconvincing; implausible</td><td>Human teleportation still sounds like a <em>far-fetched</em> sci-fi dream.</td></tr>
+                        <tr><td><strong>6. Self-conscious</strong></td><td>Nervous or uncomfortable about what others think of you</td><td>Many teens feel <em>self-conscious</em> when speaking on a video call.</td></tr>
+                        <tr><td><strong>7. Self-sufficient</strong></td><td>Needing no outside help in satisfying one's basic needs</td><td>Smart homes help elderly residents remain <em>self-sufficient</em>.</td></tr>
+                        <tr><td><strong>8. Isolation</strong></td><td>The state of being separated from other people</td><td>Excessive screen time can lead to social <em>isolation</em>.</td></tr>
+                        <tr><td><strong>9. Intimacy</strong></td><td>Close familiarity or deep personal connection</td><td>Texting cannot fully replace the <em>intimacy</em> of face-to-face talks.</td></tr>
+                        <tr><td><strong>10. Acquaintance</strong></td><td>A person one knows slightly, but not a close friend</td><td>He is just a work <em>acquaintance</em>, not someone I hang out with.</td></tr>
+                        <tr><td><strong>11. Camaraderie</strong></td><td>Mutual trust and friendship among people spending time together</td><td>Team-building workshops help build strong <em>camaraderie</em> at work.</td></tr>
+                        <tr><td><strong>12. Alienation</strong></td><td>The feeling of being disconnected or estranged from society</td><td>Digital overload sometimes creates a sense of <em>alienation</em>.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUMMARY & EXAMPLES SECTION -->
+    <section id="summary" class="section">
+        <div class="card">
+            <span class="badge">Quick Review</span>
+            <h2>Rangkuman Materi & Daftar Contoh Kalimat (Units 5–7)</h2>
+            <p>Ringkasan cepat seluruh poin tata bahasa (grammar) dan kumpulan contoh kalimat aplikatif dari Unit 5, Unit 6, dan Unit 7 untuk memudahkan belajar sebelum ujian.</p>
+
+            <h3>Ringkasan Unit 5: Fairness (Keadilan, Hukum & Dunia Kerja)</h3>
+            <div class="summary-highlight">
+                <p><strong>Inti Materi:</strong> Unit 5 membahas sistem hukum, kejahatan dan rehabilitasi, serta syarat pekerjaan dan gaji yang adil. Secara tata bahasa, kita menggunakan <em>Relative Clauses</em> (who, which, where, whose, that) untuk menjelaskan kata benda secara spesifik, serta <em>Modals of Obligation/Permission</em> (must, have to, don't have to, be allowed to) untuk menyatakan kewajiban dan izin.</p>
+            </div>
+            <ul class="examples-list">
+                <li><strong>Relative Clause (Defining):</strong> The judge <em>who presided over the trial</em> demanded more forensic evidence.</li>
+                <li><strong>Relative Clause (Non-defining):</strong> Community service, <em>which helps offenders repay society</em>, is often better than short prison terms.</li>
+                <li><strong>Obligation (Present):</strong> Every factory worker <em>must wear</em> protective gear while operating heavy machinery.</li>
+                <li><strong>No Necessity:</strong> You <em>don't have to pay</em> for the training course because the company covers all fees.</li>
+                <li><strong>Permission (Past):</strong> Interns <em>were allowed to attend</em> the executive board meeting last Friday.</li>
+            </ul>
+
+            <h3>Ringkasan Unit 6: Perspectives (Seni Visual, Narasi & Emosi)</h3>
+            <div class="summary-highlight">
+                <p><strong>Inti Materi:</strong> Unit 6 berfokus pada cara kita mendeskripsikan karya seni, foto, dan perasaan saat mengalami kejadian berkesan. Tata bahasanya membandingkan <em>Simple vs. Continuous Verbs</em> (kejadian selesai vs. sedang berlangsung) serta penggunaan <em>Participle Clauses</em> (-ing untuk aktif, V3 untuk pasif) agar cerita terdengar lebih ringkas dan hidup.</p>
+            </div>
+            <ul class="examples-list">
+                <li><strong>Simple vs. Continuous:</strong> Tourists <em>were taking</em> selfies in front of the 3D street art when it suddenly <em>started</em> to rain.</li>
+                <li><strong>State Verb (Simple):</strong> I <em>believe</em> that black-and-white photography captures raw emotion better than color.</li>
+                <li><strong>Participle Clause (Active -ing):</strong> <em>Standing at the edge of the cliff</em>, the photographer waited patiently for the sunset.</li>
+                <li><strong>Participle Clause (Passive -ed/V3):</strong> <em>Shocked by the unexpected verdict</em>, the crowd fell completely silent.</li>
+                <li><strong>Emotion Vocabulary:</strong> After months of preparation, the young artist felt <em>over the moon</em> when her gallery opened.</li>
+            </ul>
+
+            <h3>Ringkasan Unit 7: Connections (Teknologi, Masyarakat & Hubungan Sosial)</h3>
+            <div class="summary-highlight">
+                <p><strong>Inti Materi:</strong> Unit 7 membahas perkembangan teknologi masa depan, dampak media sosial, dan hubungan antarmanusia. Tata bahasanya mencakup <em>Speculation & Deduction</em> (must have, might, can't have) untuk menyimpulkan fakta berdasarkan bukti, serta <em>Cleft Sentences</em> (It is... that / What... is) untuk menekankan informasi terpenting dalam kalimat.</p>
+            </div>
+            <ul class="examples-list">
+                <li><strong>Speculation (Present):</strong> Artificial intelligence <em>might replace</em> repetitive administrative tasks within the next decade.</li>
+                <li><strong>Deduction (Past - Certainty):</strong> The server <em>must have crashed</em> because none of the users can log in right now.</li>
+                <li><strong>Deduction (Past - Impossibility):</strong> She <em>can't have forgotten</em> the meeting; I reminded her ten minutes ago!</li>
+                <li><strong>It-Cleft Sentence:</strong> <em>It was the lack of human interaction that</em> made remote learning challenging for many students.</li>
+                <li><strong>What-Cleft Sentence:</strong> <em>What makes a team truly successful is</em> mutual trust and open communication.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section id="quiz" class="section">
+        <div class="card">
+            <span class="badge">Interactive Assessment</span>
+            <h2>Interactive Practice Quiz (Units 5–7)</h2>
+            <p>Answer all 15 questions (5 per unit) and click <strong>Submit Answers</strong> at the bottom to check your score and see explanations immediately.</p>
+
+            <form id="quiz-form">
+                <!-- UNIT 5 QUESTIONS -->
+                <h3>Part 1: Unit 5 – Fairness</h3>
+
+                <div class="quiz-item" data-answer="b">
+                    <p class="question">1. Halden Prison, ______ inmates live in comfortable rooms rather than cells, has one of the lowest reoffending rates in the world.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="a"> which</label>
+                        <label><input type="radio" name="q1" value="b"> where</label>
+                        <label><input type="radio" name="q1" value="c"> that</label>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-item" data-answer="c">
+                    <p class="question">2. Attendance at the optional weekend workshop is completely voluntary, so employees ______ attend.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="a"> mustn't</label>
+                        <label><input type="radio" name="q2" value="b"> aren't allowed to</label>
+                        <label><input type="radio" name="q2" value="c"> don't have to</label>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-item" data-answer="a">
+                    <p class="question">3. What is the legal term for offering money or gifts to persuade an official to act dishonestly?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="a"> Bribery</label>
+                        <label><input type="radio" name="q3" value="b"> Redundancy</label>
+                        <label><input type="radio" name="q3" value="c"> Verdict</label>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-item" data-answer="b">
+                    <p class="question">4. The woman ______ handbag was stolen gave a clear statement to the police officer.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="a"> who</label>
+                        <label><input type="radio" name="q4" value="b"> whose</label>
+                        <label><input type="radio" name="q4" value="c"> whom</label>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-item" data-answer="c">
+                    <p class="question">5. Besides a competitive salary, the company offers great ______ such as free gym membership and dental care.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="a"> sentences</label>
+                        <label><input type="radio" name="q5" value="b"> suspects</label>
+                        <label><input type="radio" name="q5" value="c"> perks</label>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- UNIT 6 QUESTIONS -->
+                <h3>Part 2: Unit 6 – Perspectives</h3>
+
+                <div class="quiz-item" data-answer="a">
+                    <p class="question">6. ______ by the sudden flash of the camera, the street performer lost his balance.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="a"> Startled</label>
+                        <label><input type="radio" name="q6" value="b"> Startling</label>
+                        <label><input type="radio" name="q6" value="c"> Having startle</label>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-item" data-answer="b">
+                    <p class="question">7. Right now, the curator ______ the final lighting for tomorrow's photography exhibition.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="a"> adjusts</label>
+                        <label><input type="radio" name="q7" value="b"> is adjusting</label>
+                        <label><input type="radio" name="q7" value="c"> was adjusted</label>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-item" data-answer="c">
+                    <p class="question">8. Which adjective best describes a photo that strongly brings back powerful memories or emotions?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="a"> Cluttered</label>
+                        <label><input type="radio" name="q8" value="b"> Petulant</label>
+                        <label><input type="radio" name="q8" value="c"> Evocative</label>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-item" data-answer="a">
+                    <p class="question">9. ______ through the old photo album, I found a picture of my grandparents in 1965.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="a"> Looking</label>
+                        <label><input type="radio" name="q9" value="b"> Looked</label>
+                        <label><input type="radio" name="q9" value="c"> Have looked</label>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-item" data-answer="b">
+                    <p class="question">10. When Sarah heard she had won first prize in the national art contest, she was ______.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q10" value="a"> bleak</label>
+                        <label><input type="radio" name="q10" value="b"> over the moon</label>
+                        <label><input type="radio" name="q10" value="c"> disillusioned</label>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- UNIT 7 QUESTIONS -->
+                <h3>Part 3: Unit 7 – Connections</h3>
+
+                <div class="quiz-item" data-answer="c">
+                    <p class="question">11. You ______ have seen David at the mall yesterday—he has been in Tokyo since last Monday!</p>
+                    <div class="options">
+                        <label><input type="radio" name="q11" value="a"> must</label>
+                        <label><input type="radio" name="q11" value="b"> might</label>
+                        <label><input type="radio" name="q11" value="c"> can't</label>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-item" data-answer="a">
+                    <p class="question">12. ______ I really appreciate about our study group is how supportive everyone is before exams.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q12" value="a"> What</label>
+                        <label><input type="radio" name="q12" value="b"> It</label>
+                        <label><input type="radio" name="q12" value="c"> That</label>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-item" data-answer="b">
+                    <p class="question">13. Which compound adjective describes an invention that is completely new and pioneering?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q13" value="a"> Far-fetched</label>
+                        <label><input type="radio" name="q13" value="b"> Groundbreaking</label>
+                        <label><input type="radio" name="q13" value="c"> Self-conscious</label>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-item" data-answer="a">
+                    <p class="question">14. It ______ the battery life that impressed reviewers most, not the camera resolution.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q14" value="a"> was</label>
+                        <label><input type="radio" name="q14" value="b"> were</label>
+                        <label><input type="radio" name="q14" value="c"> had</label>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-item" data-answer="c">
+                    <p class="question">15. Someone you know slightly from school or work, but who is not a close friend, is an ______.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q15" value="a"> alienation</label>
+                        <label><input type="radio" name="q15" value="b"> intimacy</label>
+                        <label><input type="radio" name="q15" value="c"> acquaintance</label>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <button type="button" class="btn-submit" onclick="checkQuiz()">Submit Answers</button>
+                <button type="button" class="btn-reset" onclick="resetQuiz()">Reset Quiz</button>
+            </form>
+
+            <div id="score-banner"></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>Created by Erland Aryasatya Rachman Harahap (XII 1 Putra) • Bahasa Inggris Wajib Digital Study Guide • Units 5, 6 & 7</p>
+</footer>
+
+<script>
+    function showSection(sectionId, btn) {
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(sectionId).classList.add('active');
+        btn.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function checkQuiz() {
+        const items = document.querySelectorAll('.quiz-item');
+        let score = 0;
+        let answeredCount = 0;
+
+        items.forEach((item, index) => {
+            const correctAns = item.getAttribute('data-answer');
+            const selected = item.querySelector(`input[name="q${index + 1}"]:checked`);
+            const feedback = item.querySelector('.feedback');
+            feedback.style.display = 'block';
+
+            if (selected) {
+                answeredCount++;
+                if (selected.value === correctAns) {
+                    score++;
+                    feedback.textContent = '✓ Correct!';
+                    feedback.style.color = 'var(--success)';
+                } else {
+                    feedback.textContent = `✗ Incorrect. Correct answer: (${correctAns.toUpperCase()})`;
+                    feedback.style.color = 'var(--danger)';
+                }
+            } else {
+                feedback.textContent = '⚠ Please select an answer.';
+                feedback.style.color = '#d97706';
+            }
+        });
+
+        const banner = document.getElementById('score-banner');
+        banner.style.display = 'block';
+        const percentage = Math.round((score / items.length) * 100);
+        banner.innerHTML = `Your Score: ${score} / ${items.length} (${percentage}%)` +
+            (answeredCount < items.length ? `<br><small style="font-weight:normal;">You left ${items.length - answeredCount} question(s) unanswered.</small>` : '');
+    }
+
+    function resetQuiz() {
+        document.getElementById('quiz-form').reset();
+        document.querySelectorAll('.feedback').forEach(fb => {
+            fb.style.display = 'none';
+            fb.textContent = '';
+        });
+        const banner = document.getElementById('score-banner');
+        banner.style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
